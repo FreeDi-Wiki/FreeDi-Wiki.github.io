@@ -134,3 +134,17 @@
 
 /* =================  ================= */
 
+
+/* "NEW" badge on the v3 features overview: marks what v3 added over v2. */
+.fd-new {
+  display: inline-block;
+  padding: 0 .4em;
+  margin-right: .3em;
+  border-radius: .3em;
+  background: #e8590c;
+  color: #fff;
+  font-size: .75em;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: .1em;
+}

@@ -1,0 +1,202 @@
+/* Version and level switch, see javascripts/level-switch.js */
+html[data-fd-version="v3"] .v2-only,
+html[data-fd-version="v2"] .v3-only,
+html[data-fd-version="v3"][data-fd-level="beginner"] .expert-only,
+html[data-fd-version="v3"][data-fd-level="expert"] .beginner-only,
+html[data-fd-version="v2"] .beginner-only,
+html[data-fd-version="v2"] .fd-level-group {
+  display: none !important;
+}
+
+/* Without JavaScript the hint for beginners has no meaning. */
+html:not([data-fd-level]) .fd-hint {
+  display: none;
+}
+
+.fd-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  margin: 1em 0 1.5em;
+}
+
+.fd-switch > div {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.fd-switch button,
+.fd-hint button {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.3em 1em;
+  border: 0.1rem solid var(--md-primary-fg-color);
+  border-radius: 0.3rem;
+  background: transparent;
+  color: inherit;
+}
+
+.fd-switch button[aria-pressed="true"] {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+/* Global bar at the top of every page */
+.md-banner__inner:has(> .fd-topbar) { margin-top: 0.2rem; margin-bottom: 0.2rem; }
+.fd-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em 2em;
+  padding: 0.35em 1em;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-size: 0.7rem;
+}
+.fd-topbar > div { display: flex; align-items: center; gap: 0.5em; }
+.fd-topbar button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2em 0.9em;
+  border: 0.1rem solid currentColor;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: inherit;
+}
+.fd-topbar button[aria-pressed="true"] {
+  background: var(--md-primary-bg-color);
+  color: var(--md-primary-fg-color);
+}
+html:not([data-fd-level]) .fd-topbar { display: none; }
+.fd-topbar select {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.2em 0.6em;
+  border: 0.1rem solid currentColor;
+  border-radius: 0.3rem;
+  background: var(--md-primary-bg-color);
+  color: var(--md-primary-fg-color);
+}
+
+/* Printer model: screenshots of the three display layouts, and parts for some printers only.
+   Without a choice the 5 inch pictures and all texts are shown. */
+.scr-q1, .scr-smart3 { display: none; }
+/* Menu paths and hints that differ on the 4.3 inch displays */
+.path-small { display: none; }
+/* The same for single pictures where a wrapping block does not render */
+.img-q1, .img-smart3 { display: none; }
+html[data-fd-model="q1pro"] .img-large,
+html[data-fd-model="x-smart3"] .img-large { display: none; }
+html[data-fd-model="q1pro"] .img-q1 { display: inline; max-width: 240px; }
+html[data-fd-model="x-smart3"] .img-smart3 { display: inline; }
+html[data-fd-model="q1pro"] .path-large,
+html[data-fd-model="x-smart3"] .path-large { display: none; }
+html[data-fd-model="q1pro"] .path-small,
+html[data-fd-model="x-smart3"] .path-small { display: revert; }
+/* Hint that is only useful while no printer is chosen */
+html[data-fd-model]:not([data-fd-model="all"]) .fd-all-only { display: none; }
+html[data-fd-model="q1pro"] .scr-large,
+html[data-fd-model="x-smart3"] .scr-large { display: none; }
+html[data-fd-model="q1pro"] .scr-q1 { display: block; }
+html[data-fd-model="x-smart3"] .scr-smart3 { display: block; }
+html[data-fd-model="q1pro"] .scr-q1.z-center,
+html[data-fd-model="x-smart3"] .scr-smart3.z-center { display: flex; }
+html[data-fd-model="x-max3"] .fd-for:not(.for-x-max3),
+html[data-fd-model="x-plus3"] .fd-for:not(.for-x-plus3),
+html[data-fd-model="x-smart3"] .fd-for:not(.for-x-smart3),
+html[data-fd-model="q1pro"] .fd-for:not(.for-q1pro),
+html[data-fd-model="plus4"] .fd-for:not(.for-plus4) { display: none !important; }
+
+.fd-banner {
+  margin: 0.8em 0;
+  padding: 0.6em 1em;
+  border-left: 0.25rem solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+}
+.fd-banner button {
+  font: inherit; cursor: pointer; margin-left: 0.5em; padding: 0.2em 0.9em;
+  border: 0.1rem solid var(--md-primary-fg-color); border-radius: 0.3rem;
+  background: transparent; color: inherit;
+}
+
+/* Step by step: previous / next for beginners */
+.md-typeset .fd-guide {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1em;
+  margin: 3em 0 1em;
+  padding-top: 1.5em;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .fd-guide a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  padding: 0.4em 1.2em;
+  border-radius: 2rem;
+  border: 0.1rem solid var(--md-primary-fg-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+.md-typeset .fd-guide a small { font-weight: 400; font-size: 0.65rem; opacity: 0.8; }
+.md-typeset .fd-guide a.fd-guide__prev { justify-self: start; align-items: flex-start; color: var(--md-primary-fg-color); }
+.md-typeset .fd-guide a.fd-guide__prev:hover,
+.md-typeset .fd-guide a.fd-guide__prev:focus { background: var(--md-primary-fg-color--transparent, rgba(0,0,0,.06)); color: var(--md-primary-fg-color); }
+.md-typeset .fd-guide a.fd-guide__next {
+  justify-self: end;
+  align-items: flex-end;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+}
+.md-typeset .fd-guide a.fd-guide__next:hover,
+.md-typeset .fd-guide a.fd-guide__next:focus {
+  background: var(--md-primary-fg-color--dark, var(--md-primary-fg-color));
+  color: #fff;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.25);
+}
+.fd-guide__count { font-size: 0.75rem; opacity: 0.7; text-align: center; }
+.md-typeset .fd-guide--top { display: block; margin: 0 0 1em; padding: 0; border: 0; }
+.md-typeset .fd-guide--top a { display: inline-block; padding: 0.4em 1em; font-size: 0.8rem; }
+html[data-fd-guided] .md-footer__inner { display: none; }
+/* Step numbers in the menu */
+.md-nav__link[data-fd-step]::before { content: attr(data-fd-step) ". "; font-weight: 600; }
+@media (max-width: 40em) {
+  .md-typeset .fd-guide { grid-template-columns: 1fr; }
+  .md-typeset .fd-guide a { justify-self: stretch !important; align-items: center !important; text-align: center; }
+  .fd-guide__count { order: -1; }
+}
+
+/* v2 has no beginner guide, so the level switch is only shown for v3. */
+.fd-guide__expert { font-size: 0.75rem; opacity: 0.8; margin-right: 0.6em; }
+
+/* Pointer to a page with more depth, shown to beginners only. */
+.md-typeset .fd-more { border-left: 0.2rem solid var(--md-primary-fg-color); padding: 0.1em 0 0.1em 0.9em; margin: 1.2em 0; }
+
+/* Display screenshots from the simulator: not wider than the display itself. */
+.md-typeset img[src*="/images/v3/screens/"]:not(.z-center img) { max-width: min(100%, 560px); border-radius: 6px; }
+
+/* v3 beginner: one fixed, flat menu with the numbered steps. No tabs, no sections, no breadcrumbs. */
+html[data-fd-version="v3"][data-fd-level="beginner"] .md-tabs,
+html[data-fd-version="v3"][data-fd-level="beginner"] .md-path,
+html[data-fd-version="v3"][data-fd-level="beginner"] .md-nav--primary > .md-nav__list {
+  display: none !important;
+}
+.fd-steps { padding: 0 0.6rem 1rem; font-size: 0.75rem; }
+.fd-steps__head { margin: 1em 0 0.4em; font-weight: 700; opacity: 0.7; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.05em; }
+.fd-steps ol, .fd-steps ul { margin: 0; padding-left: 1.6em; }
+.fd-steps ul { list-style: none; padding-left: 0; }
+.fd-steps li { margin: 0.35em 0; }
+.fd-steps a { color: inherit; text-decoration: none; }
+.fd-steps a:hover { color: var(--md-accent-fg-color); }
+.fd-steps .fd-steps__here > a { color: var(--md-primary-fg-color); font-weight: 700; }
+html[data-fd-version="v3"][data-fd-level="beginner"] .fd-steps__here::marker { color: var(--md-primary-fg-color); font-weight: 700; }
+
+/* Portrait pictures of the Q1 Pro stay at display size. */
+.scr-q1 img { max-width: 240px; }

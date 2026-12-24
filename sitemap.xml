@@ -4,112 +4,7 @@
         <loc>https://freedi-wiki.github.io/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/home/feat-overview/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/home/display-function/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/home/display-interact/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/home/video-guides/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/beforeyoustart/requirements/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/beforeyoustart/preserve-stats/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/beforeyoustart/create-backup/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/preparation/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/freedi-install/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/plus4-toolhead/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/q1-toolhead/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/wizard/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/adv-preparation/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/os-firmware/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/config-require/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/freedi-adv-install/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/flash-emmc-usb/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/cal-overview/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/bed-leveling/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/z-offset-coarse/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/z-offset-fine/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/input-shaping/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/pid-tuning/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/static-mesh/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/exp-filesystem/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/system-time/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/wi-fi/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/hardware-options/webcam-setup/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/hardware-options/cartographer/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/slicer-setup/slicer-optimization/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/slicer-setup/orcaslicer/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/slicer-setup/qidislicer/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/understand-config/config-basics/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/first-steps/understand-config/config-files/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/addons-updates/stay-uptodate/freedi-update/</loc>
-      </url>
-      <url>
-        <loc>https://freedi-wiki.github.io/pages/addons-updates/stay-uptodate/klipper-update/</loc>
+        <loc>https://freedi-wiki.github.io/pages/addons-updates/advanced-config/custom-config/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/addons-updates/klipper-plugins/maintenance/</loc>
@@ -118,36 +13,234 @@
         <loc>https://freedi-wiki.github.io/pages/addons-updates/klipper-plugins/timelapse/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/addons-updates/advanced-config/custom-config/</loc>
+        <loc>https://freedi-wiki.github.io/pages/addons-updates/stay-uptodate/flash-mcu-manually/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/help-community/discord-github/</loc>
+        <loc>https://freedi-wiki.github.io/pages/addons-updates/stay-uptodate/freedi-update/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/help-community/support/</loc>
+        <loc>https://freedi-wiki.github.io/pages/addons-updates/stay-uptodate/klipper-update/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/bed-leveling/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/cal-overview/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/input-shaping/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/pid-tuning/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/z-offset-coarse/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/calibration/z-offset-fine/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/hardware-options/cartographer-old/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/hardware-options/cartographer/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/hardware-options/webcam-setup/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/slicer-setup/orcaslicer/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/slicer-setup/qidislicer/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/slicer-setup/slicer-optimization/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/exp-filesystem/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/static-mesh/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/system-time/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/system-checks/wi-fi/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/understand-config/config-basics/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/first-steps/understand-config/config-files/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/help-community/bugs/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/help-community/feature-request/</loc>
+        <loc>https://freedi-wiki.github.io/pages/help-community/credits/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/help-community/discord-github/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/help-community/faq/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/help-community/credits/</loc>
+        <loc>https://freedi-wiki.github.io/pages/help-community/feature-request/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/restore-stock/restore-index/</loc>
+        <loc>https://freedi-wiki.github.io/pages/help-community/support/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/home/display-function/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/home/display-interact/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/home/feat-overview/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/home/model-status/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/home/video-guides/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/adv-preparation/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/config-require/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/flash-emmc-usb/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/freedi-adv-install/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/os-firmware/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/advanced-install/without-display/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/beforeyoustart/create-backup/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/beforeyoustart/preserve-stats/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/beforeyoustart/requirements/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/freedi-install/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/plus4-toolhead/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/preparation/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/q1-toolhead/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/installation/easy-install/wizard/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/printing-guide/learn/glossary/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/printing-guide/learn/resources/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/printing-guide/printing-basics/maintain-basics/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/printing-guide/printing-basics/materials-guide/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/restore-stock/restore-3series/</loc>
       </url>
       <url>
-        <loc>https://freedi-wiki.github.io/pages/restore-stock/restore-q1/</loc>
+        <loc>https://freedi-wiki.github.io/pages/restore-stock/restore-index/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/restore-stock/restore-plus4/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/restore-stock/restore-q1/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/unleash/pa-tuning/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/unleash/print-quality/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/unleash/reduce-resonances/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/unleash/shaketune/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/unleash/speed-optimize/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/back-to-v2/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/caliassist/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/display-firmware/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/first-start/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/install-image/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/macro-updater/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/mainboard-toolhead-firmware/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/offline-setup/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/own-system/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/printer-config/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/probe/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/qidi-box/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/report-a-problem/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/requirements/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/rescue/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/slicer/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/updates/</loc>
       </url>
 </urlset>

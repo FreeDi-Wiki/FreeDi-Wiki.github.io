@@ -1,0 +1,189 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 AGENT-047185 (JD) */
+
+/* ZENSICAL IMAGES MANAGEMENT SYSTEM (CORE)
+   Classes for a <div markdown>:
+   - .z-row              images in a row (wraps if needed)
+   - .z-grid .z-cols-N   grid of N columns (2, 3 or 4)
+   - .z-center           centers images (single, row or grid)
+   - .z-xs … .z-xl       max image width (on the div or on one image)
+   - .z-inline           text and image side by side, vertically centered */
+
+/* ================= VARIABLES ================= */
+
+:root {
+  --z-gap: 1rem;
+  --z-radius: 12px;
+
+  --z-size-xs: 100px;
+  --z-size-sm: 150px;
+  --z-size-md: 200px;
+  --z-size-lg: 400px;
+  --z-size-xl: 500px;
+
+  --z-size: 100%;
+
+  --z-hover-lift: -4px;
+  --z-hover-scale: 1.05;
+  --z-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  --z-hover-speed: 0.2s;
+}
+
+/* =================== SIZES =================== */
+
+.z-xs { --z-size: var(--z-size-xs); }
+.z-sm { --z-size: var(--z-size-sm); }
+.z-md { --z-size: var(--z-size-md); }
+.z-lg { --z-size: var(--z-size-lg); }
+.z-xl { --z-size: var(--z-size-xl); }
+
+/* ========= FLATTEN MARKDOWN <p> TAGS ========= */
+
+.z-row > p,
+.z-grid > p,
+.z-center > p {
+  display: contents;
+}
+
+/* =================== IMAGE =================== */
+
+.z-row img,
+.z-grid img,
+.z-center img {
+  display: block;
+  max-width: var(--z-size);
+  width: 100%;
+  height: auto;
+  border-radius: var(--z-radius);
+}
+
+/* =================== HOVER =================== */
+
+.z-inline img,
+.z-row img,
+.z-grid img,
+.z-center img {
+  transition: transform var(--z-hover-speed) ease, box-shadow var(--z-hover-speed) ease;
+}
+
+.z-inline img:hover,
+.z-row img:hover,
+.z-grid img:hover,
+.z-center img:hover {
+  transform: translateY(var(--z-hover-lift)) scale(var(--z-hover-scale));
+  box-shadow: var(--z-shadow);
+}
+
+/* ================== CAPTIONS ================= */
+
+.z-row > figure,
+.z-grid > figure,
+.z-center > figure {
+  margin: 0;
+}
+
+
+.z-row > figure,
+.z-grid > figure {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+.z-row > figure > p,
+.z-grid > figure > p {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* ==================== ROW ==================== */
+
+.z-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--z-gap);
+}
+
+.z-row > * {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .z-row { flex-direction: column; align-items: stretch; }
+  .z-row img { max-width: 100%; }
+}
+
+/* ==================== GRID =================== */
+
+.z-grid {
+  display: grid;
+  gap: var(--z-gap);
+}
+
+.z-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.z-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.z-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 600px) {
+  .z-cols-3,
+  .z-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* =================== CENTER ================== */
+
+.z-center {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--z-gap);
+}
+
+.z-row.z-center  { justify-content: center; }
+.z-grid.z-center { display: grid; justify-items: center; }
+
+/* =================== INLINE ================== */
+
+.z-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--z-gap);
+}
+
+.z-inline > p {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.z-inline > p:has(img) {
+  flex: 0 1 var(--z-size);
+}
+
+.z-inline img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--z-radius);
+}
+
+@media (max-width: 600px) {
+  .z-inline { flex-direction: column; align-items: stretch; }
+  .z-inline > p:has(img) { flex-basis: auto; width: 100%; }
+}
+
+/* ================ ZOOM CURSORS =============== */
+a.glightbox,
+a.glightbox img {
+  cursor: url("../assets/cursors/mag.png") 12 12, zoom-in;
+  cursor: image-set(url("../assets/cursors/mag.png") 1x, url("../assets/cursors/mag@2x.png") 2x) 12 12, zoom-in;
+}
+
+a.glightbox[data-type="video"],
+a.glightbox[data-type="video"] img {
+  cursor: url("../assets/cursors/vid.png") 16 16, pointer;
+  cursor: image-set(url("../assets/cursors/vid.png") 1x, url("../assets/cursors/vid@2x.png") 2x) 16 16, pointer;
+}
