@@ -3571,6 +3571,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#flash-the-firmware-with-freedi-v3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Flash the firmware with FreeDi v3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3603,6 +3614,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Flashing the Mainboard MCU Firmware
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#returning-to-freedi-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Returning to FreeDi later
       </span>
     </span>
   </a>
@@ -3999,6 +4021,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#flash-the-firmware-with-freedi-v3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Flash the firmware with FreeDi v3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4031,6 +4064,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Flashing the Mainboard MCU Firmware
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#returning-to-freedi-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Returning to FreeDi later
       </span>
     </span>
   </a>
@@ -4158,6 +4202,7 @@ If you are having a hard time rolling back, simply <a href="/pages/help-communit
 <p>Download the QIDI TFT Firmware from <a href="https://github.com/QIDITECH/QIDI_Q1_Pro/blob/main/UI/MATE_272_480.tft">QIDI's official Q1 Pro repository</a>.<br />
    Download the <mark>MATE_272_480.tft</mark> as <strong>Raw</strong> file (Important! Really use <code>Raw</code> file to download it 😉)<br />
    Rename it to <mark>stock_firmware.tft</mark> to follow this guide.</p>
+<div class="v2-only">
 <h4 id="copy-the-firmware-to-the-printer">Copy the firmware to the printer<a class="headerlink" href="#copy-the-firmware-to-the-printer" title="Permanent link">&para;</a></h4>
 <p>Transfer the downloaded TFT firmware to your FreeDi installation folder (~/FreeDi/screen_firmwares/).
 You can do this using WinSCP or MobaXterm.</p>
@@ -4203,15 +4248,36 @@ Wait for the process to complete (approximately 8-10 minutes).</p>
 <li>It may take several tries before the printer succeeds in flashing the firmware (reason is the weak serial hardware).</li>
 </ul>
 </div>
+</div>
+<div class="v3-only">
+<h4 id="flash-the-firmware-with-freedi-v3">Flash the firmware with FreeDi v3<a class="headerlink" href="#flash-the-firmware-with-freedi-v3" title="Permanent link">&para;</a></h4>
+<p>FreeDi v3 flashes the file that lies in the folder <code>freedi_display</code> in your config. It must have the same name as FreeDi's own display firmware. Look it up first:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>~/FreeDi/screen_firmwares_v3
+</code></pre></div>
+<p>Copy <mark>stock_firmware.tft</mark> to the <code>~/</code> directory using WinSCP or MobaXterm. Then run these commands and <mark>adapt the version to your file name</mark>:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/printer_data/config/freedi_display
+mv<span class="w"> </span>~/stock_firmware.tft<span class="w"> </span>~/printer_data/config/freedi_display/tjc43_portrait_v3.00.tft
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>FreeDi
+</code></pre></div>
+<p>The flashing starts by itself and takes 4 to 8 minutes. <strong>Do not switch the printer off.</strong> The console in Mainsail tells you when it is done.<br />
+If FreeDi then says that the display firmware does not match, that is expected.</p>
+<p>When it is done, turn FreeDi off. Otherwise it flashes the display again at every start:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>--now<span class="w"> </span>FreeDi
+</code></pre></div>
+</div>
 <hr />
 <h2 id="getting-the-precompiled-firmware-binaries">Getting the precompiled firmware binaries<a class="headerlink" href="#getting-the-precompiled-firmware-binaries" title="Permanent link">&para;</a></h2>
 <p>Now that the display is flashed, it is time to get the firmware binaries for the mainboard and the toolhead.<br />
 Please find the attached Q1_stock_firmwares.zip file:<br />
 <a class="md-button md-button--primary" href="/attachments/Q1_stock_firmwares.zip">Download Q1_stock_firmwares.zip</a></p>
 <p>Unzip the files.<br />
-You will find a <mark>qd_mcu.bin</mark> and a <mark>q1_pro_toolhead_stock_klipper.uf2</mark>.<br />
-They are precompiled firmware binaries for the mainboard and the toolhead that I created to match the stock Klipper version.</p>
-<p>Copy the <mark>q1_pro_toolhead_stock_klipper.uf2</mark> file to the <code>~/</code> directory using WinSCP/MobaXterm or something similar.
+You will find a <mark>qd_mcu.bin</mark> and a <mark>q1_pro_toolhead_stock_klipper_katapult.bin</mark>.<br />
+They are precompiled firmware binaries for the mainboard and the toolhead with the Klipper version of QIDI's stock system.</p>
+<div class="admonition info">
+<p class="admonition-title">Katapult stays on both boards</p>
+<p>Both files keep Katapult. If you want to return to FreeDi later, you do not need the USB breakout cable again.</p>
+</div>
+<p>Copy the <mark>q1_pro_toolhead_stock_klipper_katapult.bin</mark> file to the <code>~/</code> directory using WinSCP/MobaXterm or something similar.
 We will need the <mark>qd_mcu.bin</mark> later.</p>
 <hr />
 <h2 id="flashing-the-toolhead-mcu-firmware">Flashing the Toolhead MCU Firmware<a class="headerlink" href="#flashing-the-toolhead-mcu-firmware" title="Permanent link">&para;</a></h2>
@@ -4219,10 +4285,21 @@ We will need the <mark>qd_mcu.bin</mark> later.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>klipper.service
 </code></pre></div>
 <p>Then, use the following commands to flash the toolhead firmware:</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>~/katapult/scripts/flashtool.py<span class="w"> </span>-b<span class="w"> </span><span class="m">250000</span><span class="w"> </span>-d<span class="w"> </span>/dev/ttyS2<span class="w"> </span>-r
-python3<span class="w"> </span>~/katapult/scripts/flashtool.py<span class="w"> </span>-b<span class="w"> </span><span class="m">500000</span><span class="w"> </span>-d<span class="w"> </span>/dev/ttyS2<span class="w"> </span>-r
-python3<span class="w"> </span>~/katapult/scripts/flashtool.py<span class="w"> </span>-b<span class="w"> </span><span class="m">250000</span><span class="w"> </span>-d<span class="w"> </span>/dev/ttyS2<span class="w"> </span>-f<span class="w"> </span>~/q1_pro_toolhead_stock_klipper.uf2
+<div class="highlight"><pre><span></span><code>~/klippy-env/bin/python<span class="w"> </span>~/katapult/scripts/flashtool.py<span class="w"> </span>-b<span class="w"> </span><span class="m">500000</span><span class="w"> </span>-d<span class="w"> </span>/dev/ttyS2<span class="w"> </span>-r
+~/klippy-env/bin/python<span class="w"> </span>~/katapult/scripts/flashtool.py<span class="w"> </span>-b<span class="w"> </span><span class="m">250000</span><span class="w"> </span>-d<span class="w"> </span>/dev/ttyS2<span class="w"> </span>-r
+~/klippy-env/bin/python<span class="w"> </span>~/katapult/scripts/flashtool.py<span class="w"> </span>-b<span class="w"> </span><span class="m">250000</span><span class="w"> </span>-d<span class="w"> </span>/dev/ttyS2<span class="w"> </span>-f<span class="w"> </span>~/q1_pro_toolhead_stock_klipper_katapult.bin
 </code></pre></div>
+<p>The two lines with <code>-r</code> ask the toolhead to start Katapult. The toolhead answers the one that matches its speed and ignores the other.
+If the last command fails, run it again with <code>-b 500000</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Did you use the older <code>q1_pro_toolhead_stock_klipper.uf2</code> with <code>flashtool.py</code>?</p>
+<p>The toolhead does not start with that file, but Katapult is still there.</p>
+<ol>
+<li>Start the printer with the FreeDi system and stop Klipper as above.</li>
+<li>Press <strong>RESET</strong> on the toolhead twice within half a second.</li>
+<li>Run only the last command above with the new file.</li>
+</ol>
+</div>
 <p>Shut the system down (<code>sudo shutdown</code>) and shut it off (switch off).</p>
 <hr />
 <h2 id="flashing-the-mainboard-mcu-firmware">Flashing the Mainboard MCU Firmware<a class="headerlink" href="#flashing-the-mainboard-mcu-firmware" title="Permanent link">&para;</a></h2>
@@ -4241,6 +4318,14 @@ Turn the printer on and wait ~10s for the flashing process to complete and then 
 <p>If successful, the display should show the stock firmware version and may show an error or never get "ready". <br />
 This is expected behavior because the screen firmware is now stock and can't find the stock QIDI software on the system.</p>
 <p>Once the flashing process is complete, restart the printer to finalize the firmware update.</p>
+<hr />
+<h2 id="returning-to-freedi-later">Returning to FreeDi later<a class="headerlink" href="#returning-to-freedi-later" title="Permanent link">&para;</a></h2>
+<p>This works if you used the two files of this page. Install FreeDi as described in <a href="../../v3/install-image/">Install the FreeDi v3 image</a>. In the wizard on the display:</p>
+<ol>
+<li><em>Flash Katapult onto the toolhead:</em> tap <strong>Skip</strong>. Katapult is still there.</li>
+<li><em>Flashing toolhead:</em> tap <strong>Install</strong>.</li>
+<li><em>Flash the mainboard MCU:</em> tap <strong>Install</strong>. No microSD card is needed. If it fails, wait a minute and tap <strong>Install</strong> again.</li>
+</ol>
 <hr />
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <p>If the TFT display remains stuck during the flashing process, restart the printer and try again.</p>
