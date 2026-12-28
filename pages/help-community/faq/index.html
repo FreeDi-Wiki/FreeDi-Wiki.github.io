@@ -4139,16 +4139,15 @@
 <hr />
 <h4 id="i-have-installedupdated-something-now-freedi-or-screen-doesnt-work">I have installed/updated something, now FreeDi or screen doesn't work<a class="headerlink" href="#i-have-installedupdated-something-now-freedi-or-screen-doesnt-work" title="Permanent link">&para;</a></h4>
 <details class="note">
-<summary>Guidelines:</summary>
-<ul>
-<li>If you see a log/debug message saying:</li>
-</ul>
+<summary>FreeDi v2: the screen stays on the start screen after a Klipper update</summary>
+<p><code>freedi.log</code> then shows this line:</p>
 <p><strong><code>Firmware update failed: SerialBase.read_until() got an unexpected keyword argument 'expected'</code></strong></p>
-<p>It tells you that you installed an older version of pyserial.</p>
-<p><strong>You must have at least pyserial v3.5 for FreeDi to work.</strong></p>
-<p>To solve this, please install pyserial 3.5 (or higher) by doing this:
-<div class="highlight"><pre><span></span><code>/home/mks/klippy-env/bin/python3 -m pip install pyserial==3.5
-</code></pre></div></p>
+<p>The Klipper update installed pyserial 3.4 again, but <strong>FreeDi v2 needs pyserial 3.5</strong>. Run this via SSH:
+<div class="highlight"><pre><span></span><code>~/klippy-env/bin/pip install pyserial==3.5
+sudo systemctl restart FreeDi.service
+</code></pre></div>
+It can happen again after the next Klipper update. Then run the same two lines again.</p>
+<p>FreeDi v3 works with both versions.</p>
 </details>
 <details class="note">
 <summary>If you updated Klipper:</summary>

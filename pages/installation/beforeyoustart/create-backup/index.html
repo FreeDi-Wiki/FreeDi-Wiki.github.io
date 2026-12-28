@@ -4235,8 +4235,9 @@ So please make sure to have them downloaded properly <strong>(these are obviousl
 <p>SSH into your printer with the default credentials user: <mark>mks</mark> password: <mark>makerbase</mark> (unless changed).</p>
 <p>Then run:
 <div class="highlight"><pre><span></span><code>cd
-tar czf klipper-config-backup.tar.gz klipper_config
+tar czf klipper-config-backup.tar.gz $(ls -d klipper_config printer_data/config 2&gt;/dev/null)
 </code></pre></div></p>
+<p>The configuration folder is called <code>printer_data/config</code> on FreeDi and <code>klipper_config</code> on older QIDI firmware. The command takes the one your printer has.</p>
 <p>You should now have a file "klipper-config-backup.tar.gz" inside <code>/home/mks/</code></p>
 <p>Verify the backup by running:
 <div class="highlight"><pre><span></span><code>ls -lh klipper-config-backup.tar.gz
@@ -4278,18 +4279,16 @@ or:
 <details class="info">
 <summary>Linux &amp; macOS users:</summary>
 <p>Run:
-<div class="highlight"><pre><span></span><code>ssh mks@PRINTER_IP "tar czf - -C ~ klipper_config" &gt; ~/Downloads/klipper-config-backup.tar.gz
+<div class="highlight"><pre><span></span><code>ssh mks@PRINTER_IP 'cd; tar czf - $(ls -d klipper_config printer_data/config 2&gt;/dev/null)' &gt; ~/Downloads/klipper-config-backup.tar.gz
 </code></pre></div></p>
 </details>
 <details class="info">
 <summary>Windows users:</summary>
 <p>Use these command lines <strong>while NOT connected via SSH to the printer</strong>:</p>
 <p>via CMD:
-<div class="highlight"><pre><span></span><code>ssh mks@PRINTER_IP "tar czf - -C ~ klipper_config" &gt; %USERPROFILE%\\Downloads\\klipper-config-backup.tar.gz
+<div class="highlight"><pre><span></span><code>ssh mks@PRINTER_IP "cd; tar czf - $(ls -d klipper_config printer_data/config 2&gt;/dev/null)" &gt; %USERPROFILE%\\Downloads\\klipper-config-backup.tar.gz
 </code></pre></div>
-Via PowerShell:
-<div class="highlight"><pre><span></span><code>ssh mks@PRINTER_IP "tar czf - -C ~ klipper_config" | Set-Content -Path "$env:USERPROFILE\\Downloads\\klipper-config-backup.tar.gz" -Encoding Byte
-</code></pre></div></p>
+Please use the Command Prompt (CMD) for this line. PowerShell damages the file.</p>
 </details>
 <hr />
 <h4 id="commands-for-tailscale-users">Commands for Tailscale users<a class="headerlink" href="#commands-for-tailscale-users" title="Permanent link">&para;</a></h4>
@@ -4314,7 +4313,7 @@ Via PowerShell:
 <div class="highlight"><pre><span></span><code>scp ~/Downloads/klipper-config-backup.tar.gz mks@PRINTER_IP:/home/mks/
 ssh mks@PRINTER_IP "tar xzf klipper-config-backup.tar.gz"
 </code></pre></div>
-This will restore the full klipper_config directory.</p>
+This will restore the full configuration folder.</p>
 </details>
 <details class="info">
 <summary>Windows users:</summary>
@@ -4327,7 +4326,7 @@ via PowerShell:
 <div class="highlight"><pre><span></span><code>scp $env:USERPROFILE\Downloads\klipper-config-backup.tar.gz mks@PRINTER_IP:/home/mks/
 ssh mks@PRINTER_IP "tar xzf klipper-config-backup.tar.gz"
 </code></pre></div>
-This will restore the full klipper_config directory.</p>
+This will restore the full configuration folder.</p>
 </details>
 <hr />
 <h3 id="method-3-full-image-backup-maximum-protection">Method 3: Full Image Backup (Maximum Protection)<a class="headerlink" href="#method-3-full-image-backup-maximum-protection" title="Permanent link">&para;</a></h3>
