@@ -91,6 +91,9 @@
         <loc>https://freedi-wiki.github.io/pages/help-community/feature-request/</loc>
       </url>
       <url>
+        <loc>https://freedi-wiki.github.io/pages/help-community/license/</loc>
+      </url>
+      <url>
         <loc>https://freedi-wiki.github.io/pages/help-community/support/</loc>
       </url>
       <url>
@@ -196,6 +199,9 @@
         <loc>https://freedi-wiki.github.io/pages/v3/back-to-v2/</loc>
       </url>
       <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/backup/</loc>
+      </url>
+      <url>
         <loc>https://freedi-wiki.github.io/pages/v3/caliassist/</loc>
       </url>
       <url>
@@ -214,6 +220,9 @@
         <loc>https://freedi-wiki.github.io/pages/v3/mainboard-toolhead-firmware/</loc>
       </url>
       <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/maintenance/</loc>
+      </url>
+      <url>
         <loc>https://freedi-wiki.github.io/pages/v3/offline-setup/</loc>
       </url>
       <url>
@@ -223,7 +232,13 @@
         <loc>https://freedi-wiki.github.io/pages/v3/printer-config/</loc>
       </url>
       <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/printing/</loc>
+      </url>
+      <url>
         <loc>https://freedi-wiki.github.io/pages/v3/probe/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/products/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/v3/qidi-box/</loc>
@@ -236,6 +251,9 @@
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/v3/rescue/</loc>
+      </url>
+      <url>
+        <loc>https://freedi-wiki.github.io/pages/v3/setup-without-display/</loc>
       </url>
       <url>
         <loc>https://freedi-wiki.github.io/pages/v3/slicer/</loc>

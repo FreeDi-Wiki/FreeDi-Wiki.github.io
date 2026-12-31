@@ -64,14 +64,17 @@
   // What a v3 beginner sees in the menu: the guide, its help pages and the community. Everything else
   // goes deeper and is for experts (the guide links to it where it helps).
   const BEGINNER_HREFS = [
-    "/pages/v3/", "/pages/v3/requirements/", "/pages/v3/install-image/", "/pages/v3/first-start/",
-    "/pages/v3/caliassist/", "/pages/v3/slicer/", "/pages/v3/updates/", "/pages/v3/macro-updater/",
+    "/pages/v3/", "/pages/v3/requirements/", "/pages/v3/install-image/", "/pages/v3/first-start/", "/pages/v3/setup-without-display/",
+    "/pages/v3/caliassist/", "/pages/v3/printing/", "/pages/v3/slicer/", "/pages/v3/updates/", "/pages/v3/macro-updater/",
+    "/pages/v3/maintenance/", "/pages/v3/backup/", "/pages/v3/products/",
     "/pages/v3/qidi-box/", "/pages/v3/rescue/", "/pages/v3/report-a-problem/",
     "/pages/v3/mainboard-toolhead-firmware/",
     "/pages/installation/easy-install/q1-toolhead/", "/pages/installation/easy-install/plus4-toolhead/",
     "/pages/home/feat-overview/", "/pages/home/model-status/", "/pages/home/display-function/",
+    "/pages/help-community/faq/", // the display's QR code leads here
     "/pages/help-community/discord-github/", "/pages/help-community/support/",
     "/pages/help-community/feature-request/", "/pages/help-community/credits/",
+    "/pages/help-community/license/",
   ];
   const guideMode = () => state.version === "v3" && state.level === "beginner";
   const normPath = (p) => p.replace(/index\.html$/, "").replace(/\/?$/, "/");
@@ -171,6 +174,8 @@
     ["pages/v3/rescue/", "Something does not work"],
     ["pages/v3/report-a-problem/", "Report a problem"],
     ["pages/v3/qidi-box/", "QIDI Box"],
+    ["pages/v3/maintenance/", "Maintenance and lubrication"],
+    ["pages/v3/products/", "Recommended products"],
   ];
 
   // Site root, taken from the logo link (works on localhost and on the published wiki).
