@@ -64,7 +64,7 @@
   // What a v3 beginner sees in the menu: the guide, its help pages and the community. Everything else
   // goes deeper and is for experts (the guide links to it where it helps).
   const BEGINNER_HREFS = [
-    "/pages/v3/", "/pages/v3/requirements/", "/pages/v3/install-image/", "/pages/v3/first-start/", "/pages/v3/setup-without-display/",
+    "/pages/v3/", "/pages/v3/requirements/", "/pages/v3/coming-from-v2/", "/pages/v3/install-image/", "/pages/v3/first-start/", "/pages/v3/setup-without-display/",
     "/pages/v3/caliassist/", "/pages/v3/printing/", "/pages/v3/slicer/", "/pages/v3/updates/", "/pages/v3/macro-updater/",
     "/pages/v3/maintenance/", "/pages/v3/backup/", "/pages/v3/products/",
     "/pages/v3/qidi-box/", "/pages/v3/rescue/", "/pages/v3/report-a-problem/",
@@ -76,6 +76,8 @@
     "/pages/help-community/feature-request/", "/pages/help-community/credits/",
     "/pages/help-community/license/",
   ];
+  // Under /pages/v3/, but read by v2 users: visible with both versions.
+  const BOTH = "/pages/v3/coming-from-v2/";
   const guideMode = () => state.version === "v3" && state.level === "beginner";
   const normPath = (p) => p.replace(/index\.html$/, "").replace(/\/?$/, "/");
   const matches = (list, path) => list.some((h) => (h === "/pages/v3/" && /\/pages\/v3\/$/.test(path))
@@ -92,7 +94,8 @@
 
   function leafHidden(href) {
     if (state.version === "v3" && matches(V2_ONLY_HREFS, href)) return true;
-    if (state.version === "v2" && (href.includes("/pages/v3/") || matches(V3_ONLY_HREFS, href))) return true;
+    if (state.version === "v2" && !href.endsWith(BOTH)
+      && (href.includes("/pages/v3/") || matches(V3_ONLY_HREFS, href))) return true;
     if (guideMode() && !isBeginnerPage(href)) return true;
     return false;
   }
@@ -138,7 +141,7 @@
     if (state.version === "v3" && matches(V2_ONLY_HREFS, path)) {
       msg = "This page is for FreeDi v2. You have selected v3.";
       target = "version:v2";
-    } else if (state.version === "v2" && (path.includes("/pages/v3/") || matches(V3_ONLY_HREFS, path))) {
+    } else if (state.version === "v2" && !path.endsWith(BOTH) && (path.includes("/pages/v3/") || matches(V3_ONLY_HREFS, path))) {
       msg = "This page is for FreeDi v3. You have selected v2.";
       target = "version:v3";
     }
@@ -213,6 +216,13 @@
         a.textContent = title;
         if (href === here) { a.setAttribute("aria-current", "page"); li.className = "fd-steps__here"; }
         li.appendChild(a);
+        if (href === "pages/v3/install-image/") { // a side step, not one of the numbered ones
+          const side = document.createElement("a");
+          side.href = root + "pages/v3/coming-from-v2/";
+          side.textContent = "Coming from v2?";
+          if (here === "pages/v3/coming-from-v2/") side.setAttribute("aria-current", "page");
+          li.append(document.createElement("br"), side);
+        }
         ol.appendChild(li);
       });
       return ol;

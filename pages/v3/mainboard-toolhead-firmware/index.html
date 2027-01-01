@@ -1051,6 +1051,35 @@
   
   
     <li class="md-nav__item">
+      <a href="../coming-from-v2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-up-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Coming from v2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../install-image/" class="md-nav__link">
         
   
@@ -4172,7 +4201,8 @@
 <p>No extra hardware and no SD card. The wizard flashes the mainboard (<em>Flash the mainboard MCU</em>) and then the toolhead (<em>Flashing toolhead</em>). Tap <strong>Install</strong> on each and wait for the success message. It takes about 2 minutes each.</p>
 </div>
 <div class="tabbed-block">
-<p>The toolhead needs the <strong>USB breakout cable once</strong>, for <em>Flash Katapult onto the toolhead</em>. Katapult is a small start program on the toolhead. Later updates need no cable.</p>
+<p>Coming from FreeDi v2? Your toolhead already has Katapult, you need no cable: <a href="../coming-from-v2/#katapult">how to check</a>.</p>
+<p>A toolhead without Katapult needs the <strong>USB breakout cable once</strong>, for <em>Flash Katapult onto the toolhead</em>. Katapult is a small start program on the toolhead. Later updates need no cable.</p>
 <p>Use a basic USB breakout, <strong>not</strong> a USB to UART converter. Wiring: <a href="../../installation/easy-install/q1-toolhead/">Toolhead Setup for Q1 Pro</a>.</p>
 <ol>
 <li><em>Flash Katapult onto the toolhead:</em> hold the <strong>BOOT</strong> button on the toolhead board, press <strong>RESET</strong> once, let go of BOOT. Tap <strong>Install</strong>. Wait for the success message. If the page says <em>Katapult is already on the toolhead</em>, tap <strong>Next</strong>.</li>
@@ -4183,10 +4213,11 @@
 <p>After that you can remove the cable and close the toolhead (printer off).</p>
 </div>
 <div class="tabbed-block">
-<p>The toolhead needs an <strong>ST-Link V2 once</strong>, for <em>Flash Katapult onto the toolhead</em>. Wiring: <a href="../../installation/easy-install/plus4-toolhead/">Toolhead Setup for Plus4</a>.</p>
+<p>Coming from FreeDi v2? Your toolhead already has Katapult, you need no ST-Link: <a href="../coming-from-v2/#katapult">how to check</a>.</p>
+<p>A toolhead without Katapult needs an <strong>ST-Link V2 once</strong>, for <em>Flash Katapult onto the toolhead</em>. Wiring: <a href="../../installation/easy-install/plus4-toolhead/">Toolhead Setup for Plus4</a>.</p>
 <p><strong>The ST-Link must not be plugged into the printer while it boots.</strong> Switch on, wait about 30 seconds, then plug it into the top USB port.</p>
 <ol>
-<li><em>Flash Katapult onto the toolhead:</em> tap <strong>Install</strong> and wait for the success message. If the page says <em>Katapult is already on the toolhead</em>, tap <strong>Next</strong>.</li>
+<li><em>Flash Katapult onto the toolhead:</em> if the page says <em>Katapult is already on the toolhead</em>, tap <strong>Next</strong>. If not, tap <strong>Install</strong> and wait for the success message.</li>
 <li><em>Flashing toolhead:</em> tap <strong>Install</strong> and wait for the success message.</li>
 <li><em>Flash the mainboard MCU:</em> tap <strong>Install</strong>. On a mainboard that comes from QIDI's system the terminal says that it needs the SD card. The mainboard needs <strong>one microSD card once</strong>. Tap <strong>Next</strong>. The display shows <em>Flash the mainboard by SD card</em>. Do not tap Next on this page. Wait 10 seconds, switch off and follow <a href="#mainboard-of-the-q1-pro-and-plus4">Mainboard of the Q1 Pro and Plus4</a> below.</li>
 <li>After switching on, the wizard says <strong>Welcome back!</strong> at <em>Flash the mainboard MCU</em>. When it shows that the mainboard is up to date, tap <strong>Next</strong> and finish the wizard. There is nothing to install.</li>
